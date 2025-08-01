@@ -11,7 +11,7 @@ export const EditProductCard = (props: { product: TProduct }) => {
   const handleSave = (formData: FormData) => {
     console.log("Save", formData.values());
   };
-
+console.log(name, description, price, img)
   return (
     <Form action={handleSave}>
       <Form.Group className="mb-2" controlId="formControlProductName">
