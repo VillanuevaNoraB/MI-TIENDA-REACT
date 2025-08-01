@@ -1,0 +1,72 @@
+import { useContext } from "react";
+import { CartContext } from "../context/cart/cartContext";
+import { AuthContext } from "../context/auth/authContext";
+import Button from "react-bootstrap/Button";
+import Container from "react-bootstrap/Container";
+import Form from "react-bootstrap/Form";
+import Nav from "react-bootstrap/Nav";
+import Navbar from "react-bootstrap/Navbar";
+import NavDropdown from "react-bootstrap/NavDropdown";
+import { Badge } from "react-bootstrap";
+import { Link } from "react-router";
+
+export const Header = () => {
+  const cartContext = useContext(CartContext);
+  const authContext = useContext(AuthContext);
+  return (
+    <Navbar expand="lg" className="bg-body-tertiary">
+      <Container fluid>
+        <Navbar.Brand as={Link} to="/">
+          ALFAJORstore
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="navbarScroll" />
+        <Navbar.Collapse id="navbarScroll">
+          <Nav
+            className="me-auto my-2 my-lg-0 inLineHorizontality"
+            style={{ maxHeight: "100px" }}
+            navbarScroll
+          >
+            <Nav.Link as={Link} to="/">
+              Home
+            </Nav.Link>
+            <NavDropdown title="Productos" id="navbarScrollingDropdown">
+              <NavDropdown.Item as={Link} to="/products">
+                Categoria 1
+              </NavDropdown.Item>
+              <NavDropdown.Item as={Link} to="/products">
+                Categoria 2
+              </NavDropdown.Item>
+              <NavDropdown.Divider />
+              <NavDropdown.Item as={Link} to="/products">
+                Ver Todo
+              </NavDropdown.Item>
+            </NavDropdown>
+            <Nav.Link as={Link} to="/login">
+              Login
+            </Nav.Link>
+            {authContext.user?.isAdmin ? (
+              <Nav.Link as={Link} to="/admin">
+                Admin
+              </Nav.Link>
+            ) : null}
+            <Nav.Link as={Link} to="/cart">
+              🛒
+              <Badge bg="secondary">
+                {cartContext.cart.length ? cartContext.cart.length : null}
+              </Badge>
+            </Nav.Link>
+          </Nav>
+          <Form className="d-flex">
+            <Form.Control
+              type="search"
+              placeholder="Search"
+              className="me-2"
+              aria-label="Search"
+            />
+            <Button variant="outline-success">Buscar</Button>
+          </Form>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+};
